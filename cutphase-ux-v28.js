@@ -33,7 +33,7 @@ const tuesday=[
 const oldIsStepDone=isStepDone;
 isStepDone=function(i){
  const w=active();
- if(dayName()==="Friday"&&i===2&&w?.conditioning?.mode!=="amrap"&&w?.conditioning)return !!w.conditioningDone;
+ if(dayName()==="Friday"&&i===2&&w?.conditioning&&friday[w.conditioning.index%friday.length]?.mode!=="amrap")return !!w.conditioningDone;
  return oldIsStepDone(i);
 };
 function ensureVariation(){
