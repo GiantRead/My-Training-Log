@@ -54,8 +54,16 @@ function ensureVariation(){
   D[4][2][2][2]="Week of "+w.conditioning.week+" · rotates through AMRAP, EMOM and Tabata. Choose a substitution before beginning; record it in notes.";
  }
  if(dayName()==="Monday")D[0][2][4][1]=monday[now.index];
- if(dayName()==="Tuesday")D[1][2][1][1]=tuesday[now.index];
+ if(dayName()==="Tuesday"){
+  D[1][2][1][1]=tuesday[now.index];D[1][3][0][4]=tuesday[now.index];
+  const circuit=w.ex?.find(e=>e.name==="Functional circuit");if(circuit&&circuit.loadHint!==tuesday[now.index]){circuit.loadHint=tuesday[now.index];save()}
+ }
 }
+const originalBlockGuidance=blockGuidance;
+blockGuidance=function(day,week){
+ const text=originalBlockGuidance(day,week);
+ return day==="Friday"?text.replace("10-minute AMRAP","weekly conditioning").replace("no hard AMRAP","no hard conditioning"):text;
+};
 const originalRenderPlan=renderPlan;
 renderPlan=function(){
  ensureVariation();originalRenderPlan();
@@ -146,7 +154,7 @@ renderI=function(){
  const v=friday[active().conditioning.index];
  const status=document.getElementById("istatus");
  if(!status||intervalStartAt===null||elapsed>=icfg[1]*60)return;
- if(v.mode==="tabata")status.textContent="INTERVAL "+(Math.floor(elapsed/30)+1)+"/16 · "+(elapsed%30<20?"WORK "+(20-elapsed%30)+"s":"REST "+(30-elapsed%30)+"s");
+ if(v.mode==="tabata")status.textContent="INTERVAL "+(Math.floor(elapsed/30)+1)+"/16 · "+(Math.floor(elapsed/30)%2?"SQUATS":"FAST FEET")+" · "+(elapsed%30<20?"WORK "+(20-elapsed%30)+"s":"REST "+(30-elapsed%30)+"s");
  if(v.mode==="emom")status.textContent="MINUTE "+(Math.floor(elapsed/60)+1)+"/10 · "+(Math.floor(elapsed/60)%2?"ROW + LUNGES":"PUSH PRESS");
 };
 function previousSet(e){
@@ -202,7 +210,14 @@ window.cutphaseLogSet=function(i){
  renderPlanCount();
 };
 const originalRenderSets=renderSets;
-renderSets=function(){originalRenderSets();installQuickLog()};
+renderSets=function(){
+ originalRenderSets();
+ if(dayName()==="Friday"&&active()?.conditioning?.index!==4){
+  const details=document.querySelector("#sets .amrapLogDetails");
+  if(details)details.style.display="none"; // Recipe and counters above are the single source of truth.
+ }
+ installQuickLog();
+};
 function formatMinutes(v){
  const n=Number(v);if(!(n>=0)||String(v??"").trim()==="")return "";
  const seconds=Math.round(n*60);
