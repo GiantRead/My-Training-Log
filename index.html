@@ -400,13 +400,13 @@ body.victoryOpen{overflow:hidden}
 
 <div class="card" id="intervalCard"></div>
 <div class="card runCard" id="runCard" style="display:none"><div class="row"><h3 id="runCardTitle">🏃 Run tracker</h3><span class="muted" id="runCardSubtitle">Distance · time · pace</span></div>
-<p class="muted">Record running and walking separately. Tap “Use elapsed time” after your run.</p><div class="runStopwatch"><div id="runElapsed" class="runTime">00:00</div><div class="clockButtons"><button onclick="startRunTimer()" class="primary">Start</button><button onclick="pauseRunTimer()">Pause</button><button onclick="resetRunTimer()">Reset</button></div><button class="useTimeBtn" onclick="useRunTime()">Use elapsed time as running duration</button></div>
+<p class="muted">Enter times as mm:ss (or mm.ss, e.g. 27:03 or 27.03). Tap “Use elapsed time” after your run.</p><div class="runStopwatch"><div id="runElapsed" class="runTime">00:00</div><div class="clockButtons"><button onclick="startRunTimer()" class="primary">Start</button><button onclick="pauseRunTimer()">Pause</button><button onclick="resetRunTimer()">Reset</button></div><button class="useTimeBtn" onclick="useRunTime()">Use elapsed time as running duration</button></div>
 <div class="runGrid">
 <label>Running distance (km)<input id="runDistance" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 10.0" oninput="runMetric('distance',this.value)"></label>
-<label>Running time (minutes)<input id="runDuration" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 62" oninput="runMetric('duration',this.value)"></label>
+<label>Running time (mm:ss)<input id="runDuration" type="text" inputmode="decimal" placeholder="e.g. 27:03" oninput="runMetric('duration',this.value)"></label>
 <label>Running pace<div class="computedPace" id="runPace">—</div></label>
 <label>Effort / 10<select id="runEffort" onchange="runMetric('effort',this.value)"><option value="">Choose</option><option value="1">1 - Very easy</option><option value="2">2</option><option value="3">3 - Easy</option><option value="4">4</option><option value="5">5 - Moderate</option><option value="6">6</option><option value="7">7 - Hard</option><option value="8">8</option><option value="9">9</option><option value="10">10 - Maximum</option></select></label>
-<label>Walking distance (km)<input id="runWalkDistance" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 2.5" oninput="runMetric('walkDistance',this.value)"></label><label>Walking time (minutes)<input id="runWalkDuration" type="number" min="0" step="0.1" inputmode="decimal" placeholder="optional" oninput="runMetric('walkDuration',this.value)"></label><label>Total distance<div id="runTotalDistance" class="computedPace">—</div></label><label>Planned distance (km) · optional<input id="runTarget" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Set your own target" oninput="runMetric('target',this.value)"></label>
+<label>Walking distance (km)<input id="runWalkDistance" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 2.5" oninput="runMetric('walkDistance',this.value)"></label><label>Walking time (mm:ss)<input id="runWalkDuration" type="text" inputmode="decimal" placeholder="e.g. 06:00" oninput="runMetric('walkDuration',this.value)"></label><label>Total distance<div id="runTotalDistance" class="computedPace">—</div></label><label>Planned distance (km) · optional<input id="runTarget" type="number" min="0" step="0.1" inputmode="decimal" placeholder="Set your own target" oninput="runMetric('target',this.value)"></label>
 </div>
 <label class="runLabel">Route / terrain<input id="runTerrain" type="text" placeholder="Road, treadmill, hills, weather…" oninput="runMetric('terrain',this.value)"></label>
 <label class="runLabel">Recovery & soreness<textarea id="runRecovery" rows="3" placeholder="Calves, Achilles, knees, energy, how the final kilometres felt…" oninput="runMetric('recovery',this.value)"></textarea></label>
@@ -1339,4 +1339,4 @@ function backup(){let a=document.createElement("a");a.href=URL.createObjectURL(n
 function restore(e){let r=new FileReader();r.onload=()=>{S=JSON.parse(r.result);save();init();toast("Backup restored")};r.readAsText(e.target.files[0])}
 init();resumeClockDisplay();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
-</script></body></html>
+</script><script src="./cutphase-ux-v28.js" defer></script></body></html>
