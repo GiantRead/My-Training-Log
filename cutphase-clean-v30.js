@@ -168,6 +168,8 @@ function tidyLayout(){
  const toggle=E("focusToggle");if(toggle)toggle.hidden=true;
  const nav=E("focusNav");if(nav)nav.hidden=true;
  installSimpleAdd();tidyRun();
+ const addPanel=E("cleanAdd");if(addPanel)addPanel.hidden=true;
+ const addInput=E("cleanAddName");if(addInput)addInput.value="";
 }
 const oldInit=init;
 init=function(){oldInit();tidyLayout();tidyCards()};
