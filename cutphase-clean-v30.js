@@ -20,7 +20,7 @@ function state(card,e){
  if(!card||!e)return;
  const count=working(e).length,all=logged(e).length,done=!!quick(e).done;
  const p=card.querySelector(".exerciseProgress");
- if(p){p.hidden=!all&&!done;p.textContent=all?count+" working sets"+(all>count?" · "+(all-count)+" warm-up":"")+(done?" · complete":""):done?"✓ Done":""}
+ if(p){p.hidden=!all&&!done;p.textContent=all?all+" set"+(all===1?"":"s")+" logged"+(done?" · done":""):done?"✓ Done":""}
  card.classList.toggle("isDone",done);
  const mark=card.querySelector(".markDone");
  if(mark){mark.textContent=done?"✓ Done":"Mark done";mark.classList.toggle("primary",done);mark.setAttribute("aria-pressed",String(done))}
