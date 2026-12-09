@@ -86,12 +86,12 @@ function logExercise(){
  e.data ||= [];
  if(e.data.length>=40){toast("Maximum 40 sets per movement");return}
  const pair=$f("flowPair")?.checked&&lastMovement&&exerciseKey(lastMovement)!==exerciseKey(name);
- const entry={w:rawW,r:rawR,rir:rawRIR,done:true};
+ const entry={w:rawW,r:rawR,rir:rawRIR,done:true,warmup:!!$f("flowWarm")?.checked};
  const open=e.data.findIndex(x=>!usedSet(x));
  const ix=open<0?e.data.length:open;
  if(open<0)e.data.push(entry);else e.data[open]=entry;
  const q=quick(e);
- if((e.data||[]).filter(validSet).length>=e.n)q.done=true;
+ if((e.data||[]).filter(x=>validSet(x)&&!x.warmup).length>=e.n)q.done=true;
  if(pair){
   e.supersetWith=lastMovement;
   if(!String(q.comment||"").includes("Superset with "+lastMovement))q.comment=[q.comment,"Superset with "+lastMovement].filter(Boolean).join("\n");
@@ -101,6 +101,7 @@ function logExercise(){
  save();
  if($f("flowRir"))$f("flowRir").value="";
  if($f("flowPair"))$f("flowPair").checked=false;
+ if($f("flowWarm"))$f("flowWarm").checked=false;
  renderFlowLog();renderPlanCount();
  toast("✓ "+name+" · set "+(ix+1)+" logged");
 }
@@ -114,7 +115,7 @@ window.cutphaseFlowUndo=function(exIndex,setIndex){
  const row=e.data[setIndex];
  if(!validSet(row))return;
  e.data.splice(setIndex,1);
- if(e.quick?.done&&e.data.filter(validSet).length<e.n)e.quick.done=false;
+ if(e.quick?.done&&e.data.filter(x=>validSet(x)&&!x.warmup).length<e.n)e.quick.done=false;
  save();renderFlowLog();renderPlanCount();toast("Latest set removed from draft");
 };
 function renderFlowLog(){
@@ -149,7 +150,7 @@ function constructPanel(){
   '<div class="flowInput"><label>Movement<input id="flowExercise" type="text" list="flowExerciseHints" autocomplete="off" placeholder="e.g. Lat pulldown" maxlength="90"></label><datalist id="flowExerciseHints"></datalist></div>'+
   '<div id="flowSuggestions" class="flowSuggestions"></div>'+
   '<div class="flowValues"><label>Load (kg)<input id="flowWeight" type="number" inputmode="decimal" step="any" placeholder="BW / 0"></label><label>Reps<input id="flowReps" type="number" inputmode="numeric" min="1" step="1" placeholder="15"></label><label>RIR <small>optional</small><input id="flowRir" type="number" inputmode="numeric" min="0" max="10" placeholder="—"></label></div>'+
-  '<div class="flowAux"><label><input type="checkbox" id="flowPair"> Superset with previous movement</label><span id="flowSelected" class="muted"></span></div>'+
+  '<div class="flowAux"><label><input type="checkbox" id="flowPair"> Superset with previous movement</label><label><input type="checkbox" id="flowWarm"> Warm-up</label><span id="flowSelected" class="muted"></span></div>'+
   '<button class="flowLogButton" type="button" onclick="cutphaseFlowLog()">✓ Log completed set</button>'+
   '<div class="flowMiniActions"><button type="button" onclick="cutphaseFlowUsePrevious()">↻ Same movement again</button><button type="button" onclick="document.getElementById(&quot;flowExercise&quot;).value=&quot;&quot;;document.getElementById(&quot;flowWeight&quot;).value=&quot;&quot;;document.getElementById(&quot;flowReps&quot;).value=&quot;&quot;;document.getElementById(&quot;flowRir&quot;).value=&quot;&quot;;document.getElementById(&quot;flowExercise&quot;).focus()">＋ Different movement</button></div>'+
   '<div class="flowLogHead"><h3>Actual workout</h3><span id="flowSetCount" class="muted"></span></div><div id="flowLog"></div>'+
@@ -166,8 +167,9 @@ function setFreestyle(on){
  localStorage.setItem("cutphase-flow-v29",on?"yes":"no");
  if(on){const challenge=$f("flowChallenge");if(challenge)challenge.textContent=dayChallenges[today()]||"Build your workout.";roster();renderFlowLog()}else{renderSets();renderPlanCount()}
 }
+let rememberedDay="";
 const oldInit=init;
-init=function(){oldInit();constructPanel();setFreestyle(localStorage.getItem("cutphase-flow-v29")!=="no")};
+init=function(){oldInit();if(rememberedDay!==today()){lastMovement="";rememberedDay=today()}constructPanel();setFreestyle(localStorage.getItem("cutphase-flow-v29")!=="no")};
 const oldSaveSession=saveSession;
 saveSession=function(){
  const active=work();oldSaveSession();
