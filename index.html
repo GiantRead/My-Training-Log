@@ -680,9 +680,9 @@ function progressionHint(e,day){
  if([4,8,11,12].includes(blockWeek()))return "Lighter week: do not chase load increases.";
  const sessions=S.history.filter(h=>h.day===day).slice(0,2);
  const samples=sessions.map(h=>h.ex?.find(x=>x.name===e.name&&!x.performedName)).map(x=>(x?.data||[]).filter(t=>!t.warmup&&String(t.w??"").trim()&&String(t.r??"").trim()&&Number(t.w)>0&&Number(t.r)>0));
- if(!samples[0]||samples[0].length<e.n)return "Log all working sets to unlock progression guidance.";
- const good=a=>a.length>=e.n&&a.slice(0,e.n).every(t=>Number(t.r)>=e.max&&String(t.rir??"").trim()!==""&&Number(t.rir)>=1);
- if(samples.length===2&&samples.every(good)&&Number(samples[0][0].w)>=Number(samples[1][0].w))return "Two successful sessions: consider the smallest available load increase; maintain technique and 1–2 RIR.";
+ if(!samples[0]||samples[0].length<e.n)return "Log your working weights and reps to unlock progression guidance; RIR is not required.";
+ const good=a=>a.length>=e.n&&a.slice(0,e.n).every(t=>Number(t.r)>=e.max&&(String(t.rir??"").trim()===""||Number(t.rir)>=1));
+ if(samples.length===2&&samples.every(good)&&Number(samples[0][0].w)>=Number(samples[1][0].w))return "Two sessions at the top of the rep range: if technique stayed strong and reps felt controlled, consider a small load increase.";
  return "Repeat the last appropriate load and build toward the top of the rep range; increase only after two successful sessions.";
 }
 function blockPanel(day){
