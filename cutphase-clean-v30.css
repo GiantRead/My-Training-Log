@@ -40,7 +40,7 @@
 #gymLogCard .cleanAdvanced .setEntryDetails,#gymLogCard .cleanAdvanced .exerciseMore,#gymLogCard .cleanAdvanced .exerciseSwap{padding:6px 0;border-top:1px solid #edf1ed}
 #gymLogCard .cleanAdvanced .plannedLoad{font-size:11px;background:#f4f8f6;margin:5px 0;padding:7px;color:#466c5a}
 #gymLogCard .amrapLogDetails{display:none!important}
-#gymLogCard #addExerciseBtn{width:100%;min-height:44px;background:#f5faf7;border:1px dashed #83b6a1;color:#215f49;font-size:14px;margin-top:11px;border-radius:9px;padding:7px}
+#gymLogCard #addExerciseBtn{flex:0 0 auto;width:auto;min-width:112px;min-height:44px;background:#f5faf7;border:1px dashed #83b6a1;color:#215f49;font-size:13px;margin:0;border-radius:9px;padding:7px 8px;white-space:nowrap}
 #gymLogCard #addExercisePicker{display:none!important}
 #gymLogCard #cleanAdd[hidden]{display:none}
 #gymLogCard #cleanAdd{border:1px solid #d6e7de;background:#f8fcfa;border-radius:10px;padding:12px;margin-top:9px}
