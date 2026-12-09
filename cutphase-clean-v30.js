@@ -10,7 +10,7 @@ const working=e=>logged(e).filter(s=>!s.warmup);
 const key=x=>String(x??"").trim().toLowerCase();
 function historical(e){
  for(const h of S.history||[]){
-  if(h.day!==D[S.day][0])continue;
+  if(h.day!==D[S.day][0]||(current()?.sessionId&&h.sessionId===current().sessionId))continue;
   const old=(h.ex||[]).find(x=>key(actualExerciseName(x))===key(actualExerciseName(e))||key(x.name)===key(e.name));
   const a=logged(old);
   if(a.length){const s=a[a.length-1];return (String(s.w??"").trim()?s.w+" kg":"BW")+" × "+s.r}
@@ -51,7 +51,7 @@ function cardCleanup(card){
   const w=fast.querySelector('[data-fast="w"]'),r=fast.querySelector('[data-fast="r"]');
   if(w){w.placeholder="BW";w.setAttribute("aria-label","Weight in kg")}
   if(r){r.placeholder="Reps";r.setAttribute("aria-label",e.unit==="rounds"?"Rounds":e.unit==="minutes"?"Minutes":"Reps")}
-  if(fields[1])fields[1].firstChild.textContent=e.unit==="rounds"?"Rounds":e.unit==="minutes"?"Minutes":"Reps";
+  if(fields[1]){const label=fields[1].firstChild;if(label&&label.nodeType===3)label.textContent=e.unit==="rounds"?"Rounds":e.unit==="minutes"?"Minutes":"Reps";}
   if(e.unit==="rounds"){if(fields[0])fields[0].hidden=true;fast.classList.add("cleanRounds")}
   const button=fast.querySelector(".quickSetButton");
   if(button&&!card.querySelector(".cleanLogActions")){
@@ -134,7 +134,7 @@ function installSimpleAdd(){
   const w=current();if(!w)return;
   const already=w.ex.findIndex(x=>key(actualExerciseName(x))===key(name)||key(x.name)===key(name));
   if(already>=0){panel.hidden=true;input.value="";jumpToExercise(String(already));toast("Already in this workout");return}
-  const x=freshExercise([name,3,1,20,""]);
+  const x=freshExercise([name,3,8,12,""]);
   x.optional=true;x.data=[];x.loadHint="";
   w.ex.push(x);save();
   panel.hidden=true;input.value="";
