@@ -400,7 +400,7 @@ body.victoryOpen{overflow:hidden}
 
 <div class="card" id="intervalCard"></div>
 <div class="card runCard" id="runCard" style="display:none"><div class="row"><h3 id="runCardTitle">🏃 Run tracker</h3><span class="muted" id="runCardSubtitle">Distance · time · pace</span></div>
-<div class="runStopwatch"><div id="runElapsed" class="runTime">00:00</div><div class="clockButtons"><button onclick="startRunTimer()" class="primary">Start</button><button onclick="pauseRunTimer()">Pause</button><button onclick="resetRunTimer()">Reset</button></div><button class="useTimeBtn" onclick="useRunTime()">Use elapsed time as running duration</button></div>
+<div class="runStopwatch"><div id="runElapsed" class="runTime">00:00</div><div class="clockButtons"><button onclick="startRunTimer()" class="primary">Start</button><button onclick="pauseRunTimer()">Pause</button><button onclick="resetRunTimer()">Reset</button></div><button class="useTimeBtn" onclick="useRunTime()">Use timer time</button></div>
 <div class="runGrid">
 <label>Running distance (km)<input id="runDistance" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 10.0" oninput="runMetric('distance',this.value)"></label>
 <label>Running time (mm:ss)<input id="runDuration" type="text" inputmode="decimal" placeholder="e.g. 27:03" oninput="runMetric('duration',this.value)"></label>
@@ -943,7 +943,7 @@ function addSet(i,button){
  const grid=button?.closest(".exerciseCard")?.querySelector(".sets");
  if(grid?.classList?.contains("sets"))grid.insertAdjacentHTML("beforeend",setRowHtml(i,si,row,exercise.unit==="minutes",si>=exercise.n));
  else renderSets();
- const detail=button?.closest(".setEntryDetails");if(detail)detail.querySelector("summary").textContent="Record actual sets · "+exercise.data.length+" rows";
+ const detail=button?.closest(".setEntryDetails");if(detail)detail.querySelector("summary").textContent="Edit sets";
 }
 const BONUS_OPTIONS={
  Monday:[
