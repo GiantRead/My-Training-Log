@@ -178,9 +178,7 @@ function installQuickLog(){
    '<div class="fastLogFields"><label>Load kg <input type="number" inputmode="decimal" step="any" data-fast="w" value="'+escapeHtml(weight)+'" placeholder="BW"></label>'+
    '<label>'+unit+' <input type="number" inputmode="numeric" data-fast="r" value="'+escapeHtml(reps)+'" min="1"></label>'+
    '<input type="hidden" data-fast="rir" value=""></div>'+
-   '<label class="fastWarm"><input type="checkbox" data-fast="warm"> Warm-up set (does not count towards working-set progression)</label>'+
-   '<button type="button" class="quickSetButton" onclick="cutphaseLogSet('+idx+')">＋ Log completed set</button>'+
-   '<div class="fastLogFoot">Auto-repeats last load and reps. RIR stays blank unless entered.</div>';
+   '<button type="button" class="quickSetButton" onclick="cutphaseLogSet('+idx+')">＋ Log completed set</button>';
   const top=card.querySelector(".exerciseProgress");
   if(top)top.after(el);else card.prepend(el);
  }
@@ -192,21 +190,21 @@ window.cutphaseLogSet=function(i){
  const get=k=>card.querySelector('[data-fast="'+k+'"]');
  const weight=String(get("w")?.value??"").trim(),reps=String(get("r")?.value??"").trim(),rir=String(get("rir")?.value??"").trim();
  if(!Number.isFinite(Number(reps))||Number(reps)<=0||!Number.isFinite(Number(weight))||Number(weight)<0||rir!==""&&(!Number.isFinite(Number(rir))||Number(rir)<0||Number(rir)>10)){
-  toast("Check load, reps and RIR");return;
+  toast("Check weight and reps");return;
  }
  e.data ||= [];
  let slot=e.data.findIndex(s=>!s.done&&["w","r","rir"].every(k=>String(s[k]??"").trim()===""));
  if(slot===-1){if(e.data.length>=40){toast("40-set limit reached");return}slot=e.data.length;e.data.push({w:"",r:"",rir:"",done:false})}
- e.data[slot]={w:weight,r:reps,rir:rir,done:true,warmup:!!get("warm")?.checked};lastLogAt=Date.now();save();
+ e.data[slot]={w:weight,r:reps,rir:rir,done:true,warmup:false};lastLogAt=Date.now();save();
  const summary=card.querySelector(".exerciseProgress");if(summary)summary.textContent=shortSetSummary(e);
  const details=card.querySelector(".setEntryDetails");
  if(details){
-  details.querySelector("summary").textContent="Record actual sets · "+e.data.length+" rows";
+  details.querySelector("summary").textContent="Edit sets";
   const grid=details.querySelector(".sets");if(grid)grid.innerHTML="<small>#</small><small>kg</small><small>"+(e.unit==="rounds"?"rounds":e.unit==="minutes"?"min":"reps")+"</small><small>RIR</small>"+
     e.data.map((x,j)=>setRowHtml(i,j,x,e.unit==="minutes",j>=e.n)).join("");
  }
- get("rir").value="";if(get("warm"))get("warm").checked=false;
- toast((e.data[slot].warmup?"Warm-up":"Working")+" set "+(slot+1)+" recorded ✓");
+ get("rir").value="";
+ toast("Set "+(slot+1)+" recorded ✓");
  renderPlanCount();
 };
 const originalRenderSets=renderSets;

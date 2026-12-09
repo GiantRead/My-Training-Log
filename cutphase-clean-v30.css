@@ -64,3 +64,11 @@
 #gymLogCard .fastLogFields input{font-size:18px;padding:8px}
 #gymLogCard .cleanLogActions{grid-template-columns:minmax(0,1fr) 54px}
 }
+/* v32: one quiet detail row — no nested notes panel, no stacked advice boxes */
+#gymLogCard .exerciseCard .cleanAdvanced{margin-top:6px;padding-top:0;border-top:1px solid #e8eeea}
+#gymLogCard .exerciseCard .cleanAdvanced>summary{min-height:37px;font-size:12px;font-weight:600;color:#637b6e;padding:9px 0}
+#gymLogCard .exerciseCard .cleanAdvanced[open]>summary{color:#266a4c}
+#gymLogCard .exerciseCard .cleanAdvanced>textarea{box-sizing:border-box;display:block;width:100%;min-height:64px;margin:7px 0 9px;padding:10px;border:1px solid #d6e3db;background:#fafcfb;border-radius:9px;font:14px system-ui,sans-serif;resize:vertical}
+#gymLogCard .exerciseCard .cleanAdvanced>.setEntryDetails{margin:0;border-top:1px solid #edf2ee;padding:0}
+#gymLogCard .exerciseCard .cleanAdvanced>.setEntryDetails>summary{color:#567568;font-size:12px;font-weight:600;min-height:37px;padding:9px 0}
+#gymLogCard .exerciseCard .plannedLoad,#gymLogCard .exerciseCard .exerciseSwap,#gymLogCard .exerciseCard .fastWarm{display:none!important}

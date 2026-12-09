@@ -20,7 +20,7 @@ function state(card,e){
  if(!card||!e)return;
  const count=working(e).length,all=logged(e).length,done=!!quick(e).done;
  const p=card.querySelector(".exerciseProgress");
- if(p){p.hidden=!all&&!done;p.textContent=all?count+" working sets"+(all>count?" · "+(all-count)+" warm-up":"")+(done?" · complete":""):done?"✓ Done":""}
+ if(p){p.hidden=!all&&!done;p.textContent=all?all+" set"+(all===1?"":"s")+" logged"+(done?" · done":""):done?"✓ Done":""}
  card.classList.toggle("isDone",done);
  const mark=card.querySelector(".markDone");
  if(mark){mark.textContent=done?"✓ Done":"Mark done";mark.classList.toggle("primary",done);mark.setAttribute("aria-pressed",String(done))}
@@ -63,22 +63,34 @@ function cardCleanup(card){
  }
  if(!card.querySelector(".cleanAdvanced")){
   const more=document.createElement("details");more.className="cleanAdvanced";
-  const summary=document.createElement("summary");summary.textContent="Notes · swap · edit sets";
+  const summary=document.createElement("summary");summary.textContent="Notes / edit sets";
   more.appendChild(summary);
-  for(const selector of [".setEntryDetails",".exerciseSwap",".exerciseMore",".plannedLoad"]){
-   for(const node of [...card.querySelectorAll(":scope > "+selector)])more.appendChild(node);
+  const oldNotes=card.querySelector(":scope > .exerciseMore");
+  const note=oldNotes?.querySelector("textarea");
+  if(note){
+   note.placeholder="Optional notes";
+   note.setAttribute("aria-label","Exercise notes");
+   note.rows=2;
+   more.appendChild(note);
   }
+  oldNotes?.remove();
+  const oldEdit=card.querySelector(":scope > .setEntryDetails");
+  if(oldEdit){
+   const title=oldEdit.querySelector(":scope > summary");
+   if(title)title.textContent="Edit sets";
+   more.appendChild(oldEdit);
+  }
+  card.querySelector(":scope > .exerciseSwap")?.remove();
+  card.querySelector(":scope > .plannedLoad")?.remove();
   card.appendChild(more);
  }
- const note=card.querySelector(".exerciseMore textarea");
- if(note)note.placeholder="Superset with…, substitute…, how it felt…";
  state(card,e);
 }
 function tidyCards(){
  const gym=E("gymLogCard");if(!gym)return;
  focusModeEnabled=false;gym.classList.remove("focusMode");
  const title=gym.querySelector(":scope > .row h3");if(title)title.textContent="Workout";
- const description=gym.querySelector(":scope > .row .muted");if(description)description.textContent="Weight · reps · done";
+ const description=gym.querySelector(":scope > .row .muted");if(description)description.hidden=true;
  for(const card of gym.querySelectorAll("#sets .exerciseCard"))cardCleanup(card);
 }
 const oldRenderSets=renderSets;
