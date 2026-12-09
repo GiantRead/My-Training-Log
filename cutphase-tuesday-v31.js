@@ -32,7 +32,7 @@ function setTuesdayRounds(next){
 }
 function refreshTuesdayExercise(){
  if(!IS_TUESDAY())return;
- const e=circuit(),card=[...document.querySelectorAll("#sets .exerciseCard")].find(c=>c.querySelector(".exTitle")?.textContent==="Functional circuit");
+ const e=circuit(),index=S.work?.Tuesday?.ex?.indexOf(e),card=index>=0?$c("exercise-"+index):null;
  if(!card||!e)return;
  card.classList.add("tuesdayCircuitManaged");
  card.classList.toggle("isDone",!!quick(e).done);
