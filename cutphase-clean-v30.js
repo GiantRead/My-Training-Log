@@ -122,7 +122,8 @@ function installSimpleAdd(){
  trigger.textContent="+ Add exercise";trigger.removeAttribute("onclick");
  const panel=document.createElement("div");panel.id="cleanAdd";panel.hidden=true;
  panel.innerHTML='<label for="cleanAddName">Exercise name</label><div class="cleanAddRow"><input id="cleanAddName" type="text" maxlength="90" list="cleanAddSuggestions" autocomplete="off" placeholder="e.g. Lat pulldown"><button type="button" id="cleanAddConfirm">Add</button></div><datalist id="cleanAddSuggestions"></datalist>';
- trigger.after(panel);
+ const tools=E("gymLogCard")?.querySelector(".gymTools");
+ if(tools){tools.appendChild(trigger);tools.after(panel)}else trigger.after(panel);
  const input=E("cleanAddName");
  trigger.addEventListener("click",()=>{
   panel.hidden=!panel.hidden;
