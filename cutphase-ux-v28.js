@@ -199,7 +199,7 @@ window.cutphaseLogSet=function(i){
  const summary=card.querySelector(".exerciseProgress");if(summary)summary.textContent=shortSetSummary(e);
  const details=card.querySelector(".setEntryDetails");
  if(details){
-  details.querySelector("summary").textContent="Record actual sets · "+e.data.length+" rows";
+  details.querySelector("summary").textContent="Edit sets";
   const grid=details.querySelector(".sets");if(grid)grid.innerHTML="<small>#</small><small>kg</small><small>"+(e.unit==="rounds"?"rounds":e.unit==="minutes"?"min":"reps")+"</small><small>RIR</small>"+
     e.data.map((x,j)=>setRowHtml(i,j,x,e.unit==="minutes",j>=e.n)).join("");
  }
