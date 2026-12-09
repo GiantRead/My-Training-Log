@@ -84,6 +84,7 @@ const oldInterval=interval;
 interval=function(config){
  const card=$c("intervalCard"),run=$c("runCard");
  if(!IS_TUESDAY()){
+  if(card)delete card.dataset.circuit;
   if(card&&run&&run.previousElementSibling!==card)run.before(card);
   return oldInterval(config);
  }
@@ -134,7 +135,8 @@ style.textContent=`
  #intervalCard[data-circuit="tuesday"] .tuesdayRecipeText{font-size:13px;line-height:1.45;color:#305648;margin:7px 0}
  #intervalCard[data-circuit="tuesday"] .roundTap{background:linear-gradient(140deg,#1a9872,#096747);border-color:#1b815b;box-shadow:0 6px 0 #0c5139}
  #intervalCard[data-circuit="tuesday"] .roundTap:active{box-shadow:0 3px 0 #0c5139}
- #gymLogCard .tuesdayCircuitManaged .fastLog{display:none}
+ #gymLogCard .tuesdayCircuitManaged .fastLog,#gymLogCard .tuesdayCircuitManaged .markDone{display:none}
+ #gymLogCard .tuesdayCircuitManaged .exerciseHeader{grid-template-columns:1fr}
  #gymLogCard .tuesdayCircuitManaged .tuesdayCounterHint{font-size:11px;color:#427b61;margin:6px 0}
  `;
 document.head.appendChild(style);
