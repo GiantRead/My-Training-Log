@@ -385,7 +385,7 @@ body.victoryOpen{overflow:hidden}
 @media(max-width:370px){.missionPlanCard .planFold>.missionPlanTrigger{padding:14px 10px;gap:9px}.missionPlanEmblem{width:42px;flex-basis:42px;height:48px}.missionPlanEmblem svg{width:32px;height:32px}.missionPlanCopy strong{font-size:17px}.missionPlanAction{min-width:47px}}
 @media(prefers-reduced-motion:reduce){.missionPlanAction svg{transition:none}}
 
-</style></head><body>
+</style><link rel="stylesheet" href="./cutphase-clean-v30.css"></head><body>
 <header><div><b>Cut Phase</b><div class="muted">“Fall in love with the grind.”</div></div><div class="tabs" id="tabs"></div></header>
 <main>
 <div class="screenSwitch" role="group" aria-label="App screen"><button class="screenActive" id="workoutScreenBtn" onclick="showScreen('workout')">Workout</button><button id="historyScreenBtn" onclick="showScreen('history')">History <span id="historyCount"></span></button></div>
@@ -1339,4 +1339,4 @@ function backup(){let a=document.createElement("a");a.href=URL.createObjectURL(n
 function restore(e){let r=new FileReader();r.onload=()=>{S=JSON.parse(r.result);save();init();toast("Backup restored")};r.readAsText(e.target.files[0])}
 init();resumeClockDisplay();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
-</script><script src="./cutphase-ux-v28.js" defer></script><script src="./cutphase-freestyle-v29.js" defer></script></body></html>
+</script><script src="./cutphase-ux-v28.js" defer></script><script src="./cutphase-clean-v30.js" defer></script></body></html>

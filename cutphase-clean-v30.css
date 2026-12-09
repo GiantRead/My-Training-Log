@@ -1,0 +1,66 @@
+/* Cut Phase v30: uncluttered single-screen workout UI.
+   Preserves approved artwork, mission briefing and all stored logs. */
+#gymLogCard{padding:12px 13px;border-top-color:#168568;box-shadow:0 5px 16px #17352b0b}
+#gymLogCard>.row{margin-bottom:5px}
+#gymLogCard>.row h3{margin:0;color:#154f3d}
+#gymLogCard>.row>.muted{font-size:11px}
+#gymLogCard .gymTools{margin:5px 0 10px;align-items:center}
+#gymLogCard .gymTools .jumpLabel{min-width:0;font-size:0}
+#gymLogCard .gymTools .jumpLabel select{display:block;font-size:14px;min-height:44px;width:100%;border-radius:9px;border:1px solid #d4e2db;background:#f8fcfa;padding:8px}
+#gymLogCard .focusToggle,#gymLogCard .focusNav{display:none!important}
+#gymLogCard .exerciseGroup{padding:5px 7px;border:0;border-left:3px solid #aad0bd;border-radius:8px;margin:8px 0;background:#f8fbf9}
+#gymLogCard .exerciseGroup.strength{background:#f8fafc;border-left-color:#b0bdc9}
+#gymLogCard .exerciseGroup.circuit{background:#f8fbf9;border-left-color:#58a888}
+#gymLogCard .groupHeader{font-size:10px;color:#627a72;letter-spacing:.035em;margin:5px 5px 3px}
+#gymLogCard .optionalHeader{font-size:12px;font-weight:800;margin:12px 3px 6px;color:#49675f}
+#gymLogCard .exerciseCard{border:1px solid #dce8e2;border-left:3px solid #d5e4dd;border-radius:11px;margin:6px 0;padding:10px 11px;background:#fff;box-shadow:none}
+#gymLogCard .exerciseCard.isDone{border-left-color:#16936b;background:#f8fcf9}
+#gymLogCard .exerciseCard .exerciseHeader{grid-template-columns:minmax(0,1fr) 88px;gap:8px;align-items:start}
+#gymLogCard .exerciseCard .exTitle{font-size:16px;line-height:1.2;color:#173d34;margin-bottom:3px}
+#gymLogCard .exerciseCard .exercisePrescription{font-size:11px;color:#6c7e75}
+#gymLogCard .exerciseCard .prescribedNote{font-size:10px}
+#gymLogCard .exerciseCard .markDone{min-width:0;width:88px;min-height:40px;border-radius:9px;padding:6px;font-size:12px;white-space:normal;background:#f7faf8;border-color:#c6d9cd;color:#356653}
+#gymLogCard .exerciseCard .markDone.primary{background:#117a56!important;color:#fff;border-color:#117a56}
+#gymLogCard .exerciseCard .exercisePrevious{font-size:11px;color:#6b8177;margin:5px 0 0}
+#gymLogCard .exerciseCard .exerciseProgress{font-size:11px;color:#137858;font-weight:750;margin:6px 0}
+#gymLogCard .exerciseCard .exerciseProgress[hidden],#gymLogCard .exerciseCard .exercisePrevious[hidden]{display:none}
+#gymLogCard .fastLog{background:transparent;border:0;padding:2px 0 0;margin:6px 0 3px;border-radius:0}
+#gymLogCard .fastLog .fastLogHead,#gymLogCard .fastLog .fastLogFoot{display:none}
+#gymLogCard .fastLogFields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 8px}
+#gymLogCard .fastLogFields label{font-size:11px;color:#5e766c;font-weight:750}
+#gymLogCard .fastLogFields label[hidden]{display:none}
+#gymLogCard .cleanRounds .fastLogFields{grid-template-columns:1fr}
+#gymLogCard .fastLogFields input{display:block;width:100%;font-size:20px;font-weight:750;height:47px;padding:8px 10px;background:#f9fbfa;border:1px solid #d8e4dd;border-radius:9px;text-align:left}
+#gymLogCard .cleanLogActions{display:grid;grid-template-columns:minmax(0,1fr) 60px;gap:7px}
+#gymLogCard .cleanLogActions .quickSetButton{min-height:46px;font-size:15px;border:0;border-radius:9px;background:#147f60;color:#fff;margin:0}
+#gymLogCard .cleanUndo{min-width:0;min-height:46px;background:#f4f7f5;color:#587267;border:1px solid #dce6de;padding:6px;font-size:12px;border-radius:9px}
+#gymLogCard .cleanUndo[hidden]{visibility:hidden}
+#gymLogCard .cleanAdvanced{border:0;border-top:1px solid #edf2ef;margin-top:6px;padding:1px 0 0}
+#gymLogCard .cleanAdvanced>summary{font-size:11px;color:#6d8177;min-height:36px;padding:8px 0;cursor:pointer}
+#gymLogCard .cleanAdvanced .setEntryDetails,#gymLogCard .cleanAdvanced .exerciseMore,#gymLogCard .cleanAdvanced .exerciseSwap{padding:6px 0;border-top:1px solid #edf1ed}
+#gymLogCard .cleanAdvanced .plannedLoad{font-size:11px;background:#f4f8f6;margin:5px 0;padding:7px;color:#466c5a}
+#gymLogCard .amrapLogDetails{display:none!important}
+#gymLogCard #addExerciseBtn{flex:0 0 auto;width:auto;min-width:112px;min-height:44px;background:#f5faf7;border:1px dashed #83b6a1;color:#215f49;font-size:13px;margin:0;border-radius:9px;padding:7px 8px;white-space:nowrap}
+#gymLogCard #addExercisePicker{display:none!important}
+#gymLogCard #cleanAdd[hidden]{display:none}
+#gymLogCard #cleanAdd{border:1px solid #d6e7de;background:#f8fcfa;border-radius:10px;padding:12px;margin-top:9px}
+#gymLogCard #cleanAdd label{font-size:12px;font-weight:800;color:#335c49}
+#gymLogCard .cleanAddRow{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:7px;margin-top:7px}
+#gymLogCard .cleanAddRow input{min-width:0;min-height:49px;padding:8px;font-size:16px}
+#gymLogCard .cleanAddRow button{min-height:49px;padding:6px;background:#166e50;color:#fff;border:0;font-size:14px}
+#runCard .cleanRunMore{border-top:1px solid #dcebe3;padding:6px 0;margin:9px 0}
+#runCard .cleanRunMore>summary{min-height:36px;font-size:13px;color:#456a59;font-weight:750;cursor:pointer}
+#runCard .cleanRunMore .runGrid{margin:8px 0;gap:8px}
+#runCard #runProgress{margin:8px 0}
+#mainTimerCard{padding:12px 14px}
+#mainTimerCard .clock{font-size:40px;margin:6px 0}
+#mainTimerCard .clockButtons{gap:7px}
+#mainTimerCard .clockButtons button{min-height:46px;padding:8px 7px;font-size:14px}
+#finishWorkout #notes{min-height:75px}
+@media(max-width:420px){
+#gymLogCard .exerciseCard{padding:9px}
+#gymLogCard .exerciseCard .markDone{width:78px;font-size:11px}
+#gymLogCard .exerciseCard .exerciseHeader{grid-template-columns:minmax(0,1fr) 78px;gap:6px}
+#gymLogCard .fastLogFields input{font-size:18px;padding:8px}
+#gymLogCard .cleanLogActions{grid-template-columns:minmax(0,1fr) 54px}
+}
