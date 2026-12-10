@@ -545,9 +545,9 @@ function stepSource(day,index){
  const maps={
  Monday:[["Explosive push-up"],["Bench press"],["Weighted pull-up"],["Incline DB press","DB row (per side)","DB lateral raise"],["Battle ropes (40s work intervals)"],null],
  Tuesday:["run",["Functional circuit"],["Cable crunch","Hanging knee raise"],null],
- Wednesday:[["Vertical jump"],["Straight-bar deadlift"],["Chest-supported row (machine)"],["Rear delt fly","Cable rope bicep curls"],["Leg curl (machine)"]],
- Thursday:[null,["DB overhead press"],["Pull-up / weighted pull-up"],["DB lateral raise","DB row (per side)"],"run",null],
- Friday:[null,["Angled leg press"],"amrap",["Bulgarian split squat"],["Standing calf raise","Reverse crunch"],null],
+ Wednesday:[["Vertical jump"],["Straight-bar deadlift"],["Chest-supported row (machine)","Lat pulldown"],["Rear delt fly","Cable rope bicep curls"],["Cable crunch"]],
+ Thursday:[["Explosive push-up"],["DB overhead press"],["Pull-up / weighted pull-up"],["DB lateral raise","Close-grip push-up"],"run",null],
+ Friday:[["Box jump"],["Angled leg press"],"amrap",["Bulgarian split squat"],["Standing calf raise","Reverse crunch"],null],
  Weekend:[null,null,"run",null]
  };
  return maps[day]?.[index]??null;
@@ -565,31 +565,18 @@ function isStepDone(index){
 }
 // The plan shows the order and prescription; no duplicate checkboxes.
 // Cut Phase v24: manually selected progression week; never modifies saved workout records.
-const BLOCK_RUNS=[
-["30 min easy","20 min easy","8–9 km easy"],
-["35 min easy","20 min easy","9–10 km easy"],
-["35 min incl. 3 × 5 min comfortably hard, 2 min easy","20 min easy","10–11 km easy"],
-["25 min easy","15–20 min easy","8–9 km easy"],
-["35 min incl. 2 × 8 min comfortably hard, 3 min easy","20–25 min easy","11–12 km easy"],
-["35 min incl. 3 × 6 min comfortably hard, 2 min easy","25 min easy","12–13 km easy"],
-["35 min incl. 2 × 10 min comfortably hard, 3 min easy","25 min easy","13–14 km easy"],
-["25–30 min easy","20 min easy","10–11 km easy"],
-["35 min incl. 3 × 6 min near goal pace only if controlled","25 min easy","14–15 km easy"],
-["35 min incl. 2 × 10 min near goal pace only if controlled","20–25 min easy","15–17 km easy"],
-["25–30 min incl. 2 × 5 min near goal pace","20 min easy","10–12 km easy"],
-["20–25 min easy + optional 4 relaxed strides","15–20 min easy","Race if scheduled and ready; otherwise 8–10 km easy"]
-];
+const BLOCK_RUNS=[["30–35 min quality: 3 × 6 min at ~5:20–5:35/km","20 min easy","11 km conversational — consolidate"],["30–35 min quality: 3 × 6 min controlled","20–25 min easy","12 km conversational"],["35 min quality: 2 × 10 min comfortably hard","20–25 min easy","13 km conversational"],["25–30 min easy; recovery week","20 min easy","10–11 km relaxed"],["35 min quality: 3 × 7 min controlled","25 min easy","14 km conversational"],["35–40 min quality: 2 × 10 min comfortably hard","25 min easy","15 km conversational"],["35–40 min quality: 3 × 8 min controlled","25 min easy","16 km conversational"],["25–30 min easy; recovery week","20 min easy","12–13 km relaxed"],["35–40 min quality: 3 × 8 min near goal pace if comfortable","25 min easy","17 km conversational"],["35–40 min quality: 2 × 12 min near goal pace if comfortable","25 min easy","18 km conversational"],["25–30 min incl. 2 × 5 min at goal pace","20 min easy","12–14 km easy; taper if racing"],["20–25 min easy with 4 relaxed strides","15–20 min easy","Race 21.1 km ONLY if scheduled and ready; else 10–12 km easy"]];
 function blockWeek(){return Math.max(1,Math.min(12,Math.floor(Number(localStorage.getItem("cutphase-block-week"))||1)))}
 function setBlockWeek(v){localStorage.setItem("cutphase-block-week",String(v));renderPlan();if(D[S.day][0]!=="Weekend")renderSets()}
 function blockGuidance(day,w){
- const light=[4,8,11,12].includes(w);
+ const lighter=[4,8,11,12].includes(w);
  if(day==="Tuesday"||day==="Thursday"||day==="Weekend"){
-  const run=BLOCK_RUNS[w-1][["Tuesday","Thursday","Weekend"].indexOf(day)];
-  return run+". All running targets include warm-up and cool-down on midweek days. Start below target if recent mileage is lower; repeat a week if recovery is poor. Easy = conversational; goal pace ~5:41/km, not a mandatory training pace. "+(light?"Reduce accessory work and skip hard conditioning this week.":"On quality-run days, keep the functional circuit easy or omit it.");
+  const target=BLOCK_RUNS[w-1][["Tuesday","Thursday","Weekend"].indexOf(day)];
+  return target+". "+(day==="Weekend"?"Built from your 11 km long run; repeat a distance when needed.":"Tuesday is quality; Thursday stays easy.")+" The week selector advances manually.";
  }
- if(day==="Friday")return light?"Reduce working sets by about one third; no hard AMRAP. In race week omit heavy legs.":"Progress leg press reps first. Keep the 10-minute AMRAP at a repeatable effort, not failure; omit if it compromises Sunday. Compare only identical loads and movement standards.";
- if(day==="Wednesday")return light?"Reduce working sets by about one third; keep at least 3 reps in reserve. In race week omit heavy deadlifts and jumps.":"Deadlift with 2–3 reps in reserve and consistent setup; jumps remain low-rep and crisp. Stop if technique or landing quality worsens.";
- return light?"Reduce working sets by about one third, keep 3 reps in reserve, skip hard finishers.":"Heavy lifts: aim for 1–2 reps in reserve. Add reps before load; after two successful exposures at the top of the range, use the smallest available increment.";
+ if(day==="Friday")return lighter?"Lighter week: fewer leg sets, easier conditioning.":"Power jumps, heavy leg press and this week's rotating circuit.";
+ if(day==="Wednesday")return lighter?"Lighter week: fewer heavy pulls; keep jumps crisp.":"Warm up fully, then wide-stance deadlift, demanding back and arm supersets.";
+ return lighter?"Lighter week: fewer heavy sets; easy conditioning.":"Power first, heavy bench then upper-body supersets. Log your weights and reps.";
 }
 function progressionHint(e,day){
  if(e.unit!=="reps"||e.min===e.max||/jump|push-up|burpee|crunch|knee raise|rope|pull-up/i.test(e.name)||e.performedName)return "";
