@@ -635,24 +635,24 @@ function escapeHtml(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","
 
 function planType(name){return /circuit|finisher|AMRAP|power/i.test(name)?"circuit":/run/i.test(name)?"run":/warm-up|stretch|mobility|recovery/i.test(name)?"recovery":/lift|strength|bench|squat|deadlift|press|back|shoulder/i.test(name)?"strength":"other"}
 function planGroupName(day,i,name){
- if(day==="Monday"&&i===3)return "Circuit A · 4 rounds";
- if(day==="Monday"&&i===5)return "Conditioning · 8 rounds";
- if(day==="Tuesday"&&i===0)return "Circuit A · 5 rounds";
- if(day==="Tuesday"&&i===2)return "Circuit B · Core";
- if(day==="Wednesday"&&i===2)return "Circuit A · Power";
- if(day==="Thursday"&&i===2)return "Circuit A · Shoulder / back";
- if(day==="Thursday"&&i===3)return "Rear delts · standalone";
- if(day==="Thursday"&&i===4)return "Circuit B · DB complex";
- if(day==="Friday"&&i===2)return "Circuit A · 10-minute AMRAP";
- return /stretch|mobility|recovery/i.test(name)?"Recovery":/warm-up/i.test(name)?"Preparation":/run/i.test(name)?"Endurance":"Strength & technique"
+ if(day==="Monday"&&i===3)return "Upper-body supersets";
+ if(day==="Monday"&&i===4)return "Battle ropes";
+ if(day==="Tuesday"&&i===1)return "Functional circuit";
+ if(day==="Tuesday"&&i===2)return "Core";
+ if(day==="Wednesday"&&i===2)return "Back strength";
+ if(day==="Wednesday"&&i===3)return "Rear delts + biceps";
+ if(day==="Thursday"&&i===3)return "Shoulders + triceps";
+ if(day==="Friday"&&i===2)return "Rotating conditioning";
+ return /stretch|mobility|recovery/i.test(name)?"Recovery":/warm-up|prepare/i.test(name)?"Preparation":/run/i.test(name)?"Endurance":"Strength & technique";
 }
 function exerciseGroup(day,i){
- if(day==="Monday"&&[3,4,5].includes(i))return ["Circuit A · Upper chest / back / delts · 3 rounds","circuit"];
- if(day==="Monday"&&i===6)return ["Finisher · 40 sec on / 20 sec off","circuit"];
- if(day==="Tuesday"&&[1,2].includes(i))return ["Abs · Progressive core","circuit"];
- if(day==="Wednesday"&&[3,4].includes(i))return ["Rear delts + arms","circuit"];
- if(day==="Thursday"&&[2,3].includes(i))return ["Circuit A · Delts & back · 3 rounds","circuit"];
- if(day==="Friday"&&[4,5,6].includes(i))return ["Accessories · Legs, calves, abs","strength"];
+ if(day==="Monday"&&[3,4,5].includes(i))return ["Upper chest · rows · lateral raises","circuit"];
+ if(day==="Monday"&&i===6)return ["Timed battle ropes","circuit"];
+ if(day==="Tuesday"&&[1,2].includes(i))return ["Ab training","circuit"];
+ if(day==="Wednesday"&&[2,3].includes(i))return ["Back strength · rows + pulldowns","strength"];
+ if(day==="Wednesday"&&[4,5].includes(i))return ["Rear delts · biceps","circuit"];
+ if(day==="Thursday"&&[3,4].includes(i))return ["Shoulders · triceps","circuit"];
+ if(day==="Friday"&&[5,6,7].includes(i))return ["Accessories · legs, calves, abs","strength"];
  return null;
 }
 function renderOverview(){$("overview").textContent="";}
@@ -785,7 +785,12 @@ function renderSets(){
  const day=D[S.day][0],d=D[S.day],w=S.work[day];
  const planned=d[3].map(spec=>w.ex.findIndex(e=>e.name===spec[0])).filter(i=>i>=0);
  const extras=w.ex.map((e,i)=>({e,i})).filter(o=>!planned.includes(o.i)&&o.e.optional).map(o=>o.i);
- const legacy=w.ex.map((e,i)=>({e,i})).filter(o=>!planned.includes(o.i)&&!o.e.optional).map(o=>o.i);
+ const legacy=w.ex.map((e,i)=>({e,i})).filter(o=>{
+  if(planned.includes(o.i)||o.e.optional)return false;
+  const e=o.e,q=e.quick||{};
+  // Hide empty, replaced programme slots; do not delete their data or saved history.
+  return !!(q.done||q.comment||q.weight||q.reps||e.comment||e.performedName||(e.data||[]).some(v=>v.done||["w","r","rir"].some(k=>String(v[k]??"").trim())));
+ }).map(o=>o.i);
  const items=[...planned.map((i,pos)=>({i,kind:"planned",position:pos})),...extras.map(i=>({i,kind:"optional",position:-1})),...legacy.map(i=>({i,kind:"legacy",position:-1}))];
  let previousGroup="",previousKind="";
  $("sets").innerHTML=items.map((item,itemIndex)=>{
@@ -986,7 +991,7 @@ function renderRun(){
  if(!RUN_DAYS.includes(day)){clearInterval(runTicker);runTicker=null;return}
  const w=S.work[day],r=w.run||(w.run={distance:"",duration:"",walkDistance:"",walkDuration:"",target:"",effort:"",terrain:"",recovery:""});
  $("runCardTitle").textContent=day==="Tuesday"?"🏃 Tuesday aerobic run":day==="Thursday"?"🏃 Thursday easy run":"🏃 Weekend long run";
- $("runCardSubtitle").textContent=day==="Tuesday"?"25–35 min · easy or controlled intervals":day==="Thursday"?"20 min · conversational effort":"Long aerobic endurance";
+ $("runCardSubtitle").textContent=day==="Tuesday"?"30–35 min · controlled intervals":day==="Thursday"?"20 min · conversational effort":"Long run · conversational effort";
  for(const [field,id] of Object.entries({distance:"runDistance",duration:"runDuration",walkDistance:"runWalkDistance",walkDuration:"runWalkDuration",target:"runTarget",effort:"runEffort",terrain:"runTerrain",recovery:"runRecovery"}))$(id).value=r[field]??"";
  updateRunPace();renderRunClock();renderPlanCount();
  const runs=S.history.filter(x=>x.day===day&&(Number(x.run?.distance)>0||Number(x.run?.walkDistance)>0)).slice(0,8);
