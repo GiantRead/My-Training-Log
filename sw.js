@@ -1,5 +1,5 @@
-const CACHE="mtl-v33-performance-block";
-const ASSETS=["./","./index.html","./cutphase-ux-v28.js","./cutphase-clean-v30.js","./cutphase-clean-v30.css","./cutphase-tuesday-v31.js","./manifest.webmanifest","./assets/cutphase-comic-v18.webp","./assets/cutphase-v19/monday-clock.webp","./assets/cutphase-v19/tuesday-clock.webp","./assets/cutphase-v19/wednesday-clock.webp","./assets/cutphase-v19/thursday-clock.webp","./assets/cutphase-v19/friday-clock.webp","./assets/cutphase-v19/weekend-clock.webp"];
+const CACHE="mtl-v34-thursday-emom";
+const ASSETS=["./","./index.html","./cutphase-ux-v28.js","./cutphase-clean-v30.js","./cutphase-clean-v30.css","./cutphase-tuesday-v31.js","./cutphase-thursday-v34.js","./manifest.webmanifest","./assets/cutphase-comic-v18.webp","./assets/cutphase-v19/monday-clock.webp","./assets/cutphase-v19/tuesday-clock.webp","./assets/cutphase-v19/wednesday-clock.webp","./assets/cutphase-v19/thursday-clock.webp","./assets/cutphase-v19/friday-clock.webp","./assets/cutphase-v19/weekend-clock.webp"];
 
 self.addEventListener("install",event=>{
   self.skipWaiting();
